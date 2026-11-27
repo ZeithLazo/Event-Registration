@@ -32,11 +32,12 @@ namespace BusinessLogicEvent
                 return EventData.GetEvents();
             }
 
-            public static string TicketInfo(string eventName, string date)
+            public static string TicketInfo(string firstName, string lastName, string eventName, string date)
             {
                 return "-------------------------------------\r\n" +
                        "----------TICKET-INFORMATION---------\r\n" +
                        "-------------------------------------\r\n" +
+                       "--NAME: " + firstName + " " + lastName + "\r\n" +
                        "--EVENT-REGISTERED: " + eventName + "\r\n" +
                        "--DATE-REGISTERED: " + date + "\r\n" +
                        "-------------------------------------";

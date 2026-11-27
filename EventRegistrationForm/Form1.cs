@@ -8,6 +8,12 @@ namespace EventRegistrationForm
         public Form1()
         {
             InitializeComponent();
+            dgvLog.Columns.Add("colName", "Name");
+            dgvLog.Columns.Add("colEvent", "Event");
+            dgvLog.Columns.Add("colDate", "Date");
+            dgvLog.AllowUserToAddRows = false;
+            dgvLog.ReadOnly = true;
+            dgvLog.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             LoadEvents();
         }
 
@@ -38,10 +44,17 @@ namespace EventRegistrationForm
                 return;
             }
 
+            if (string.IsNullOrWhiteSpace(txtFname.Text) || string.IsNullOrWhiteSpace(txtLname.Text))
+            {
+                MessageBox.Show("Please enter your first and last name.");
+                return;
+            }
+
             List<string> events = Methods.TicketService.GetEvents();
             string date = DateTime.Now.ToString("dd/MM/yyyy");
 
-            txtTicket.Text = Methods.TicketService.TicketInfo(events[index], date);
+            dgvLog.Rows.Add(txtFname.Text.Trim() + " " + txtLname.Text.Trim(), events[index], date);
+            txtTicket.Text = Methods.TicketService.TicketInfo(txtFname.Text.Trim(), txtLname.Text.Trim(), events[index], date);
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)
