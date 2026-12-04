@@ -1,9 +1,25 @@
 ﻿using DataLayerEvent;
+using System.Reflection.Metadata;
 
 namespace BusinessLogicEvent
 {
     public class Methods
     {
+
+        public static DataLayerEvent.EventData.Users? Login(string username, string password)
+        {
+            List<DataLayerEvent.EventData.Users> users = EventData.UserData.GetUsers();
+            foreach (DataLayerEvent.EventData.Users user in users)
+            {
+                if (user.Username == username && user.Password == password)
+                {
+                    return user;
+                }
+            }
+            return null;
+        }
+
+        //Old Console
         public static class TicketService
         {
             public static string EventChoice(string choice)
@@ -27,6 +43,7 @@ namespace BusinessLogicEvent
                     return "";
                 }
             }
+
             public static List<string> GetEvents()
             {
                 return EventData.GetEvents();

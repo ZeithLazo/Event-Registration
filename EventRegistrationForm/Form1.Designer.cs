@@ -29,147 +29,217 @@
         private void InitializeComponent()
         {
             lstEvents = new ListBox();
-            btnRegister = new Button();
-            txtTicket = new TextBox();
             lblEvent = new Label();
-            txtLabel = new Label();
             FnameLbl = new Label();
             LnameLbl = new Label();
             txtFname = new TextBox();
             txtLname = new TextBox();
+            TLPform = new TableLayoutPanel();
+            FLPleft = new FlowLayoutPanel();
+            btnRegister = new Button();
+            pnlRight = new Panel();
             dgvLog = new DataGridView();
+            txtTicket = new TextBox();
+            txtLabel = new Label();
+            TLPform.SuspendLayout();
+            FLPleft.SuspendLayout();
+            pnlRight.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvLog).BeginInit();
             SuspendLayout();
             // 
             // lstEvents
             // 
+            lstEvents.Dock = DockStyle.Top;
             lstEvents.FormattingEnabled = true;
-            lstEvents.Location = new Point(185, 42);
+            lstEvents.Location = new Point(2, 163);
             lstEvents.Margin = new Padding(2);
             lstEvents.Name = "lstEvents";
-            lstEvents.Size = new Size(127, 79);
+            lstEvents.Size = new Size(262, 142);
             lstEvents.TabIndex = 0;
-            // 
-            // btnRegister
-            // 
-            btnRegister.Location = new Point(25, 149);
-            btnRegister.Margin = new Padding(2);
-            btnRegister.Name = "btnRegister";
-            btnRegister.Size = new Size(78, 20);
-            btnRegister.TabIndex = 1;
-            btnRegister.Text = "Register";
-            btnRegister.UseVisualStyleBackColor = true;
-            btnRegister.Click += btnRegister_Click;
-            // 
-            // txtTicket
-            // 
-            txtTicket.Font = new Font("Consolas", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtTicket.Location = new Point(24, 207);
-            txtTicket.Margin = new Padding(2);
-            txtTicket.Multiline = true;
-            txtTicket.Name = "txtTicket";
-            txtTicket.ReadOnly = true;
-            txtTicket.Size = new Size(288, 112);
-            txtTicket.TabIndex = 2;
-            txtTicket.TextChanged += textBox1_TextChanged;
             // 
             // lblEvent
             // 
             lblEvent.AutoSize = true;
-            lblEvent.Location = new Point(185, 25);
+            lblEvent.Location = new Point(2, 138);
             lblEvent.Margin = new Padding(2, 0, 2, 0);
             lblEvent.Name = "lblEvent";
-            lblEvent.Size = new Size(51, 15);
+            lblEvent.Size = new Size(74, 23);
             lblEvent.TabIndex = 3;
             lblEvent.Text = "EVENTS:";
-            // 
-            // txtLabel
-            // 
-            txtLabel.AutoSize = true;
-            txtLabel.Location = new Point(21, 190);
-            txtLabel.Margin = new Padding(2, 0, 2, 0);
-            txtLabel.Name = "txtLabel";
-            txtLabel.Size = new Size(97, 15);
-            txtLabel.TabIndex = 4;
-            txtLabel.Text = "TICKET PRINTER:";
-            txtLabel.Click += label1_Click_1;
             // 
             // FnameLbl
             // 
             FnameLbl.AutoSize = true;
-            FnameLbl.Location = new Point(21, 22);
+            FnameLbl.Dock = DockStyle.Top;
+            FnameLbl.Location = new Point(3, 0);
             FnameLbl.Name = "FnameLbl";
-            FnameLbl.Size = new Size(67, 15);
+            FnameLbl.Padding = new Padding(0, 0, 0, 6);
+            FnameLbl.Size = new Size(260, 29);
             FnameLbl.TabIndex = 5;
             FnameLbl.Text = "First Name:";
             // 
             // LnameLbl
             // 
             LnameLbl.AutoSize = true;
-            LnameLbl.Location = new Point(24, 84);
+            LnameLbl.Dock = DockStyle.Top;
+            LnameLbl.Location = new Point(3, 69);
             LnameLbl.Name = "LnameLbl";
-            LnameLbl.Size = new Size(66, 15);
+            LnameLbl.Padding = new Padding(0, 0, 0, 6);
+            LnameLbl.Size = new Size(260, 29);
             LnameLbl.TabIndex = 6;
             LnameLbl.Text = "Last Name:";
+            LnameLbl.Click += LnameLbl_Click;
             // 
             // txtFname
             // 
-            txtFname.Location = new Point(25, 42);
+            txtFname.Location = new Point(3, 34);
+            txtFname.Margin = new Padding(3, 5, 3, 5);
             txtFname.Name = "txtFname";
-            txtFname.Size = new Size(100, 23);
+            txtFname.Size = new Size(260, 30);
             txtFname.TabIndex = 7;
             // 
             // txtLname
             // 
-            txtLname.Location = new Point(24, 102);
+            txtLname.Location = new Point(3, 103);
+            txtLname.Margin = new Padding(3, 5, 3, 5);
             txtLname.Name = "txtLname";
-            txtLname.Size = new Size(100, 23);
+            txtLname.Size = new Size(260, 30);
             txtLname.TabIndex = 8;
+            // 
+            // TLPform
+            // 
+            TLPform.BackColor = SystemColors.ActiveCaption;
+            TLPform.ColumnCount = 2;
+            TLPform.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30F));
+            TLPform.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 70F));
+            TLPform.Controls.Add(FLPleft, 0, 0);
+            TLPform.Controls.Add(pnlRight, 1, 0);
+            TLPform.Dock = DockStyle.Fill;
+            TLPform.Location = new Point(0, 0);
+            TLPform.Name = "TLPform";
+            TLPform.Padding = new Padding(16);
+            TLPform.RowCount = 1;
+            TLPform.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            TLPform.Size = new Size(1166, 554);
+            TLPform.TabIndex = 10;
+            TLPform.Paint += TLPform_Paint;
+            // 
+            // FLPleft
+            // 
+            FLPleft.Controls.Add(FnameLbl);
+            FLPleft.Controls.Add(txtFname);
+            FLPleft.Controls.Add(LnameLbl);
+            FLPleft.Controls.Add(txtLname);
+            FLPleft.Controls.Add(lblEvent);
+            FLPleft.Controls.Add(lstEvents);
+            FLPleft.Controls.Add(btnRegister);
+            FLPleft.Dock = DockStyle.Fill;
+            FLPleft.FlowDirection = FlowDirection.TopDown;
+            FLPleft.Location = new Point(19, 19);
+            FLPleft.Name = "FLPleft";
+            FLPleft.Size = new Size(334, 516);
+            FLPleft.TabIndex = 0;
+            FLPleft.WrapContents = false;
+            // 
+            // btnRegister
+            // 
+            btnRegister.BackColor = Color.FromArgb(0, 120, 215);
+            btnRegister.Cursor = Cursors.Hand;
+            btnRegister.FlatStyle = FlatStyle.Flat;
+            btnRegister.ForeColor = SystemColors.ButtonFace;
+            btnRegister.Location = new Point(2, 309);
+            btnRegister.Margin = new Padding(2);
+            btnRegister.Name = "btnRegister";
+            btnRegister.Size = new Size(260, 37);
+            btnRegister.TabIndex = 1;
+            btnRegister.Text = "Register";
+            btnRegister.UseVisualStyleBackColor = false;
+            btnRegister.Click += btnRegister_Click;
+            // 
+            // pnlRight
+            // 
+            pnlRight.Controls.Add(dgvLog);
+            pnlRight.Controls.Add(txtTicket);
+            pnlRight.Controls.Add(txtLabel);
+            pnlRight.Dock = DockStyle.Fill;
+            pnlRight.Location = new Point(359, 19);
+            pnlRight.Name = "pnlRight";
+            pnlRight.Size = new Size(788, 516);
+            pnlRight.TabIndex = 1;
             // 
             // dgvLog
             // 
             dgvLog.AllowUserToAddRows = false;
+            dgvLog.BackgroundColor = Color.White;
+            dgvLog.BorderStyle = BorderStyle.None;
             dgvLog.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvLog.Location = new Point(361, 42);
+            dgvLog.Dock = DockStyle.Fill;
+            dgvLog.Location = new Point(0, 173);
+            dgvLog.Margin = new Padding(3, 5, 3, 5);
             dgvLog.Name = "dgvLog";
-            dgvLog.Size = new Size(473, 277);
-            dgvLog.TabIndex = 9;
+            dgvLog.RowHeadersWidth = 62;
+            dgvLog.Size = new Size(788, 343);
+            dgvLog.TabIndex = 10;
+            // 
+            // txtTicket
+            // 
+            txtTicket.Dock = DockStyle.Top;
+            txtTicket.Font = new Font("Consolas", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtTicket.Location = new Point(0, 23);
+            txtTicket.Margin = new Padding(2);
+            txtTicket.Multiline = true;
+            txtTicket.Name = "txtTicket";
+            txtTicket.ReadOnly = true;
+            txtTicket.Size = new Size(788, 150);
+            txtTicket.TabIndex = 12;
+            // 
+            // txtLabel
+            // 
+            txtLabel.AutoSize = true;
+            txtLabel.Dock = DockStyle.Top;
+            txtLabel.Location = new Point(0, 0);
+            txtLabel.Margin = new Padding(2, 0, 2, 0);
+            txtLabel.Name = "txtLabel";
+            txtLabel.Size = new Size(138, 23);
+            txtLabel.TabIndex = 11;
+            txtLabel.Text = "TICKET PRINTER:";
             // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(9F, 23F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.ActiveCaption;
-            ClientSize = new Size(846, 365);
-            Controls.Add(dgvLog);
-            Controls.Add(txtLname);
-            Controls.Add(txtFname);
-            Controls.Add(LnameLbl);
-            Controls.Add(FnameLbl);
-            Controls.Add(txtLabel);
-            Controls.Add(lblEvent);
-            Controls.Add(txtTicket);
-            Controls.Add(btnRegister);
-            Controls.Add(lstEvents);
+            BackColor = SystemColors.ButtonFace;
+            ClientSize = new Size(1166, 554);
+            Controls.Add(TLPform);
+            Font = new Font("Segoe UI", 10F);
             Margin = new Padding(2);
             Name = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "EventRegistrationSystem";
+            Load += Form1_Load_1;
+            TLPform.ResumeLayout(false);
+            FLPleft.ResumeLayout(false);
+            FLPleft.PerformLayout();
+            pnlRight.ResumeLayout(false);
+            pnlRight.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvLog).EndInit();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
         private ListBox lstEvents;
-        private Button btnRegister;
-        private TextBox txtTicket;
         private Label lblEvent;
-        private Label txtLabel;
         private Label FnameLbl;
         private Label LnameLbl;
         private TextBox txtFname;
         private TextBox txtLname;
+        private TableLayoutPanel TLPform;
+        private FlowLayoutPanel FLPleft;
+        private Button btnRegister;
+        private Panel pnlRight;
+        private Label txtLabel;
         private DataGridView dgvLog;
+        private TextBox txtTicket;
     }
 }

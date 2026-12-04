@@ -4,7 +4,7 @@ namespace EventRegistrationForm
 {
     public partial class Form1 : Form
     {
-
+        //constructor
         public Form1()
         {
             InitializeComponent();
@@ -22,7 +22,7 @@ namespace EventRegistrationForm
             LoadEvents();
         }
 
-
+        //shows events in the listbox
         private void LoadEvents()
         {
             lstEvents.Items.Clear();
@@ -55,6 +55,10 @@ namespace EventRegistrationForm
 
             dgvLog.Rows.Add(txtFname.Text.Trim() + " " + txtLname.Text.Trim(), events[index], date);
             txtTicket.Text = Methods.TicketService.TicketInfo(txtFname.Text.Trim(), txtLname.Text.Trim(), events[index], date);
+
+            txtFname.Clear();
+            txtLname.Clear();
+            txtFname.Focus();
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)
@@ -68,6 +72,21 @@ namespace EventRegistrationForm
         }
 
         private void label1_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void LnameLbl_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Form1_Load_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void TLPform_Paint(object sender, PaintEventArgs e)
         {
 
         }
