@@ -14,6 +14,11 @@ namespace EventRegistrationForm
             dgvLog.AllowUserToAddRows = false;
             dgvLog.ReadOnly = true;
             dgvLog.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+            foreach(var registration in Methods.GetLog())
+            {
+                dgvLog.Rows.Add(registration);
+            }
             LoadEvents();
         }
 
@@ -55,6 +60,9 @@ namespace EventRegistrationForm
 
             dgvLog.Rows.Add(txtFname.Text.Trim() + " " + txtLname.Text.Trim(), events[index], date);
             txtTicket.Text = Methods.TicketService.TicketInfo(txtFname.Text.Trim(), txtLname.Text.Trim(), events[index], date);
+            Methods.SaveRegistration(txtFname.Text.Trim(), txtLname.Text.Trim(), events[index], date);
+
+
 
             txtFname.Clear();
             txtLname.Clear();

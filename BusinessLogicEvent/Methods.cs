@@ -19,6 +19,28 @@ namespace BusinessLogicEvent
             return null;
         }
 
+        public static void SaveRegistration(string firstName, string lastName, string eventName, string date)
+        {
+            EventData.Registration registration = new EventData.Registration
+            {
+                Fname = firstName,
+                Lname = lastName,
+                Event = eventName,
+                Date = date
+            };
+            EventData.SaveRegistration(registration);
+        }
+
+        public static List<string[]> GetLog()
+        { 
+            List<string[]> logEntries = new List<string[]>();
+            foreach(var registration in EventData.GetRegistrations())
+            {
+                logEntries.Add(new string[] { registration.Fname + " " + registration.Lname, registration.Event, registration.Date });
+            }
+            return logEntries;  
+        }
+
         //Old Console
         public static class TicketService
         {
