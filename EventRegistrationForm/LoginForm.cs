@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace EventRegistrationForm
 {
-    public partial class Form2 : Form
+    public partial class LoginForm : Form
     {
-        public Form2()
+        public LoginForm()
         {
             InitializeComponent();
         }
@@ -30,14 +30,14 @@ namespace EventRegistrationForm
                 if (user.Role == "Admin")
                 {
                     MessageBox.Show("Login successful! Welcome, Admin.");
-                    Form1 form1 = new Form1();
+                    RegistrationForm form1 = new RegistrationForm();
                     form1.Show();
                     this.Hide();
                 }
                 else if (user.Role == "Staff")
                 {
                     MessageBox.Show("Login successful! Welcome, Staff.");
-                    Form1 form1 = new Form1();
+                    RegistrationForm form1 = new RegistrationForm();
                     form1.Show();
                     this.Hide();
                 }

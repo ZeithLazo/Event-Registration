@@ -2,10 +2,10 @@ using BusinessLogicEvent;
 
 namespace EventRegistrationForm
 {
-    public partial class Form1 : Form
+    public partial class RegistrationForm : Form
     {
         //constructor
-        public Form1()
+        public RegistrationForm()
         {
             InitializeComponent();
             dgvLog.Columns.Add("colName", "Name");
@@ -31,7 +31,7 @@ namespace EventRegistrationForm
         private void LoadEvents()
         {
             lstEvents.Items.Clear();
-            List<string> events = Methods.TicketService.GetEvents();
+            List<string> events = Methods.GetEvents();
 
             foreach (string name in events)
             {
@@ -55,11 +55,11 @@ namespace EventRegistrationForm
                 return;
             }
 
-            List<string> events = Methods.TicketService.GetEvents();
+            List<string> events = Methods.GetEvents();
             string date = DateTime.Now.ToString("dd/MM/yyyy");
 
             dgvLog.Rows.Add(txtFname.Text.Trim() + " " + txtLname.Text.Trim(), events[index], date);
-            txtTicket.Text = Methods.TicketService.TicketInfo(txtFname.Text.Trim(), txtLname.Text.Trim(), events[index], date);
+            txtTicket.Text = Methods.TicketInfo(txtFname.Text.Trim(), txtLname.Text.Trim(), events[index], date);
             Methods.SaveRegistration(txtFname.Text.Trim(), txtLname.Text.Trim(), events[index], date);
 
 

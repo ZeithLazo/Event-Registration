@@ -1,0 +1,129 @@
+﻿namespace EventRegistrationForm
+{
+    partial class MainForm
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            pnlNav = new Panel();
+            btnEvents = new Button();
+            btnRegistration = new Button();
+            btnDashboard = new Button();
+            btnAccounts = new Button();
+            pnlContent = new Panel();
+            pnlNav.SuspendLayout();
+            SuspendLayout();
+            // 
+            // pnlNav
+            // 
+            pnlNav.BorderStyle = BorderStyle.FixedSingle;
+            pnlNav.Controls.Add(btnEvents);
+            pnlNav.Controls.Add(btnRegistration);
+            pnlNav.Controls.Add(btnDashboard);
+            pnlNav.Controls.Add(btnAccounts);
+            pnlNav.Dock = DockStyle.Left;
+            pnlNav.Location = new Point(0, 0);
+            pnlNav.Margin = new Padding(3, 2, 3, 2);
+            pnlNav.Name = "pnlNav";
+            pnlNav.Size = new Size(219, 694);
+            pnlNav.TabIndex = 0;
+            // 
+            // btnEvents
+            // 
+            btnEvents.Location = new Point(27, 236);
+            btnEvents.Margin = new Padding(3, 2, 3, 2);
+            btnEvents.Name = "btnEvents";
+            btnEvents.Size = new Size(82, 22);
+            btnEvents.TabIndex = 4;
+            btnEvents.Text = "Events";
+            btnEvents.UseVisualStyleBackColor = true;
+            // 
+            // btnRegistration
+            // 
+            btnRegistration.Location = new Point(27, 156);
+            btnRegistration.Margin = new Padding(3, 2, 3, 2);
+            btnRegistration.Name = "btnRegistration";
+            btnRegistration.Size = new Size(135, 22);
+            btnRegistration.TabIndex = 2;
+            btnRegistration.Text = "Event Registration";
+            btnRegistration.UseVisualStyleBackColor = true;
+            btnRegistration.Click += btnRegistration_Click_1;
+            // 
+            // btnDashboard
+            // 
+            btnDashboard.Location = new Point(27, 108);
+            btnDashboard.Margin = new Padding(3, 2, 3, 2);
+            btnDashboard.Name = "btnDashboard";
+            btnDashboard.Size = new Size(94, 30);
+            btnDashboard.TabIndex = 1;
+            btnDashboard.Text = "Dashboard";
+            btnDashboard.UseVisualStyleBackColor = true;
+            btnDashboard.Click += btnDashboard_Click_1;
+            // 
+            // btnAccounts
+            // 
+            btnAccounts.Location = new Point(27, 194);
+            btnAccounts.Margin = new Padding(3, 2, 3, 2);
+            btnAccounts.Name = "btnAccounts";
+            btnAccounts.Size = new Size(82, 22);
+            btnAccounts.TabIndex = 3;
+            btnAccounts.Text = "Accounts";
+            btnAccounts.UseVisualStyleBackColor = true;
+            // 
+            // pnlContent
+            // 
+            pnlContent.Dock = DockStyle.Fill;
+            pnlContent.Location = new Point(219, 0);
+            pnlContent.Name = "pnlContent";
+            pnlContent.Size = new Size(1097, 694);
+            pnlContent.TabIndex = 1;
+            // 
+            // MainForm
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.ActiveCaption;
+            ClientSize = new Size(1316, 694);
+            Controls.Add(pnlContent);
+            Controls.Add(pnlNav);
+            Margin = new Padding(3, 2, 3, 2);
+            Name = "MainForm";
+            Text = "Form3";
+            Load += Form3_Load;
+            pnlNav.ResumeLayout(false);
+            ResumeLayout(false);
+        }
+
+        #endregion
+
+        private Panel pnlNav;
+        private Button btnEvents;
+        private Button btnDashboard;
+        private Button btnAccounts;
+        private Button btnRegistration;
+        private Panel pnlContent;
+    }
+}

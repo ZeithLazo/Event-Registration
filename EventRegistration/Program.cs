@@ -12,7 +12,7 @@ namespace EventRegistration
             
             while(isRunning != false) { 
             Console.WriteLine("Choose the number of the event");
-            List<string> eventList = Methods.TicketService.GetEvents();
+            List<string> eventList = Methods.GetEvents();
                 for (int i = 0; i < eventList.Count; i++)
                 {
                     Console.WriteLine($"{i + 1}. {eventList[i]}");
@@ -28,7 +28,7 @@ namespace EventRegistration
 
             Methods.TicketService.EventChoice(choice);  
 
-            Methods.TicketService.TicketInfo(choice, date);
+            Methods.TicketInfo(choice, date);
 
                 Console.WriteLine("Register another event? 1 for Yes 2 for No");
                 string response = Console.ReadLine();
