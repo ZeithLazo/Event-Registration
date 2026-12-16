@@ -24,7 +24,6 @@ namespace EventRegistrationForm
 
         private void RefreshGrid()
         {
-            MessageBox.Show("Events found: " + Methods.GetEventItems().Count);
             dgvEvents.Rows.Clear();
             foreach (var item in Methods.GetEventItems())
             {
@@ -32,9 +31,9 @@ namespace EventRegistrationForm
                     item.Name,
                     item.StartDate.ToString("dd/MM/yyyy"),
                     item.EndDate.ToString("dd/MM/yyyy"),
-                    item.Spots);
+                    Methods.GetSpotsLeft(item.Name),
+                    Methods.CountRegistrations(item.Name));
             }
-            MessageBox.Show("Columns: " + dgvEvents.Columns.Count + ", Rows: " + dgvEvents.Rows.Count);
         }
 
         private void btnAddEvent_Click(object sender, EventArgs e)

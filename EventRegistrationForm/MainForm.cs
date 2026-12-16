@@ -12,12 +12,19 @@ namespace EventRegistrationForm
 {
     public partial class MainForm : Form
     {
-        public MainForm()
+        public MainForm() : this("Guest", "")
+        {
+        }
+
+        public MainForm(string username, string role)
         {
             InitializeComponent();
+            lblUser.Text = "LOGGED IN AS:\r\n" + username + (role != "" ? " (" + role + ")" : "");
+
             btnRegistration.Click += btnRegistration_Click;
             btnDashboard.Click += btnDashboard_Click;
             btnEvents.Click += btnEvents_Click;
+            btnAccounts.Click += btnAccounts_Click;
             ShowPage(new RegistrationForm());
         }
 
@@ -68,6 +75,16 @@ namespace EventRegistrationForm
         }
 
         private void btnDashboard_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnAccounts_Click(object sender, EventArgs e)
+        {
+            ShowPage(new AccountForm());
+        }
+
+        private void btnAccounts_Click_1(object sender, EventArgs e)
         {
 
         }

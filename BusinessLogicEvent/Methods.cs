@@ -41,7 +41,7 @@ namespace BusinessLogicEvent
             return logEntries;  
         }
 
-
+        //Events
         public static List<string> GetEvents()
         {
             return EventData.GetEvents();
@@ -132,18 +132,30 @@ namespace BusinessLogicEvent
 
             // Dashboard   
 
-            public static int CountRegistrations(string eventName)
-            {
-                int count = 0;
-                foreach (var registration in EventData.GetRegistrations())
-                {
-                    if(registration.Event == eventName)
-                    count++;
-                }
-                return count;
-            }
+        public static int CountRegistrations(string eventName)
+         {
+            int count = 0;
+            foreach (var registration in EventData.GetRegistrations())
+               {
+                   if(registration.Event == eventName)
+                   count++;
+               }
+               return count;
+         }
 
-            public static int GetTotalRegistrations()
+        public static int GetSpotsLeft(string eventName)
+        {
+            foreach (EventData.EventItem item in EventData.GetEventItems())
+            {
+                if (item.Name == eventName)
+                {
+                    return item.Spots - CountRegistrations(eventName);
+                }
+            }
+            return 0;
+        }
+
+        public static int GetTotalRegistrations()
             {
                 return EventData.GetRegistrations().Count;
             }

@@ -29,12 +29,12 @@
         private void InitializeComponent()
         {
             pnlRight = new Panel();
-            lblName = new Label();
-            lblPass = new Label();
-            txtUsername = new TextBox();
-            txtPassword = new TextBox();
-            btnLogin = new Button();
             label1 = new Label();
+            btnLogin = new Button();
+            txtPassword = new TextBox();
+            txtUsername = new TextBox();
+            lblPass = new Label();
+            lblName = new Label();
             pnlRight.SuspendLayout();
             SuspendLayout();
             // 
@@ -49,72 +49,78 @@
             pnlRight.Controls.Add(lblName);
             pnlRight.ForeColor = SystemColors.ControlText;
             pnlRight.Location = new Point(1, 2);
+            pnlRight.Margin = new Padding(3, 2, 3, 2);
             pnlRight.Name = "pnlRight";
-            pnlRight.Size = new Size(427, 595);
+            pnlRight.Size = new Size(374, 446);
             pnlRight.TabIndex = 1;
-            // 
-            // lblName
-            // 
-            lblName.AutoSize = true;
-            lblName.Location = new Point(78, 132);
-            lblName.Name = "lblName";
-            lblName.Size = new Size(52, 20);
-            lblName.TabIndex = 0;
-            lblName.Text = "Name:";
-            // 
-            // lblPass
-            // 
-            lblPass.AutoSize = true;
-            lblPass.Location = new Point(78, 244);
-            lblPass.Name = "lblPass";
-            lblPass.Size = new Size(73, 20);
-            lblPass.TabIndex = 1;
-            lblPass.Text = "Password:";
-            // 
-            // txtUsername
-            // 
-            txtUsername.Location = new Point(78, 165);
-            txtUsername.Name = "txtUsername";
-            txtUsername.Size = new Size(261, 27);
-            txtUsername.TabIndex = 2;
-            // 
-            // txtPassword
-            // 
-            txtPassword.Location = new Point(78, 287);
-            txtPassword.Name = "txtPassword";
-            txtPassword.Size = new Size(261, 27);
-            txtPassword.TabIndex = 3;
-            txtPassword.UseSystemPasswordChar = true;
-            txtPassword.TextChanged += textBox2_TextChanged;
-            // 
-            // btnLogin
-            // 
-            btnLogin.Location = new Point(157, 354);
-            btnLogin.Name = "btnLogin";
-            btnLogin.Size = new Size(94, 29);
-            btnLogin.TabIndex = 4;
-            btnLogin.Text = "Login";
-            btnLogin.UseVisualStyleBackColor = true;
-            btnLogin.Click += button1_Click;
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 18F);
-            label1.Location = new Point(30, 73);
+            label1.Location = new Point(26, 55);
             label1.Name = "label1";
-            label1.Size = new Size(359, 41);
+            label1.Size = new Size(289, 32);
             label1.TabIndex = 0;
             label1.Text = "Event Registration System";
             // 
-            // Form2
+            // btnLogin
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            btnLogin.Location = new Point(137, 266);
+            btnLogin.Margin = new Padding(3, 2, 3, 2);
+            btnLogin.Name = "btnLogin";
+            btnLogin.Size = new Size(82, 22);
+            btnLogin.TabIndex = 4;
+            btnLogin.Text = "Login";
+            btnLogin.UseVisualStyleBackColor = true;
+            btnLogin.Click += button1_Click;
+            // 
+            // txtPassword
+            // 
+            txtPassword.Location = new Point(68, 215);
+            txtPassword.Margin = new Padding(3, 2, 3, 2);
+            txtPassword.Name = "txtPassword";
+            txtPassword.Size = new Size(229, 23);
+            txtPassword.TabIndex = 3;
+            txtPassword.UseSystemPasswordChar = true;
+            txtPassword.TextChanged += textBox2_TextChanged;
+            // 
+            // txtUsername
+            // 
+            txtUsername.Location = new Point(68, 124);
+            txtUsername.Margin = new Padding(3, 2, 3, 2);
+            txtUsername.Name = "txtUsername";
+            txtUsername.Size = new Size(229, 23);
+            txtUsername.TabIndex = 2;
+            txtUsername.TextChanged += txtUsername_TextChanged;
+            // 
+            // lblPass
+            // 
+            lblPass.AutoSize = true;
+            lblPass.Location = new Point(68, 183);
+            lblPass.Name = "lblPass";
+            lblPass.Size = new Size(60, 15);
+            lblPass.TabIndex = 1;
+            lblPass.Text = "Password:";
+            // 
+            // lblName
+            // 
+            lblName.AutoSize = true;
+            lblName.Location = new Point(68, 99);
+            lblName.Name = "lblName";
+            lblName.Size = new Size(42, 15);
+            lblName.TabIndex = 0;
+            lblName.Text = "Name:";
+            // 
+            // LoginForm
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(425, 594);
+            ClientSize = new Size(372, 446);
             Controls.Add(pnlRight);
             FormBorderStyle = FormBorderStyle.FixedDialog;
-            Name = "Form2";
+            Margin = new Padding(3, 2, 3, 2);
+            Name = "LoginForm";
             Text = "Form2";
             pnlRight.ResumeLayout(false);
             pnlRight.PerformLayout();

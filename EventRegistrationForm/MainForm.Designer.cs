@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             pnlNav = new Panel();
+            lblUser = new Label();
             btnEvents = new Button();
             btnRegistration = new Button();
             btnDashboard = new Button();
@@ -40,6 +41,7 @@
             // pnlNav
             // 
             pnlNav.BorderStyle = BorderStyle.FixedSingle;
+            pnlNav.Controls.Add(lblUser);
             pnlNav.Controls.Add(btnEvents);
             pnlNav.Controls.Add(btnRegistration);
             pnlNav.Controls.Add(btnDashboard);
@@ -48,8 +50,18 @@
             pnlNav.Location = new Point(0, 0);
             pnlNav.Margin = new Padding(3, 2, 3, 2);
             pnlNav.Name = "pnlNav";
-            pnlNav.Size = new Size(219, 694);
+            pnlNav.Size = new Size(267, 694);
             pnlNav.TabIndex = 0;
+            // 
+            // lblUser
+            // 
+            lblUser.AutoSize = true;
+            lblUser.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblUser.Location = new Point(27, 631);
+            lblUser.Name = "lblUser";
+            lblUser.Size = new Size(76, 30);
+            lblUser.TabIndex = 0;
+            lblUser.Text = "lblUser";
             // 
             // btnEvents
             // 
@@ -92,13 +104,14 @@
             btnAccounts.TabIndex = 3;
             btnAccounts.Text = "Accounts";
             btnAccounts.UseVisualStyleBackColor = true;
+            btnAccounts.Click += btnAccounts_Click_1;
             // 
             // pnlContent
             // 
             pnlContent.Dock = DockStyle.Fill;
-            pnlContent.Location = new Point(219, 0);
+            pnlContent.Location = new Point(267, 0);
             pnlContent.Name = "pnlContent";
-            pnlContent.Size = new Size(1097, 694);
+            pnlContent.Size = new Size(1049, 694);
             pnlContent.TabIndex = 1;
             // 
             // MainForm
@@ -114,6 +127,7 @@
             Text = "Form3";
             Load += Form3_Load;
             pnlNav.ResumeLayout(false);
+            pnlNav.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -125,5 +139,6 @@
         private Button btnAccounts;
         private Button btnRegistration;
         private Panel pnlContent;
+        private Label lblUser;
     }
 }

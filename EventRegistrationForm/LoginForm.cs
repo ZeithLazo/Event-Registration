@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BusinessLogicEvent;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -24,29 +25,33 @@ namespace EventRegistrationForm
 
         private void button1_Click(object sender, EventArgs e)
         {
-            var user = BusinessLogicEvent.Methods.Login(txtUsername.Text, txtPassword.Text);
-            if(user != null)
+
+            var user = Methods.Login(txtUsername.Text.Trim(), txtPassword.Text);
+
+            if (user == null)
             {
-                if (user.Role == "Admin")
-                {
-                    MessageBox.Show("Login successful! Welcome, Admin.");
-                    RegistrationForm form1 = new RegistrationForm();
-                    form1.Show();
-                    this.Hide();
-                }
-                else if (user.Role == "Staff")
-                {
-                    MessageBox.Show("Login successful! Welcome, Staff.");
-                    RegistrationForm form1 = new RegistrationForm();
-                    form1.Show();
-                    this.Hide();
-                }
+                MessageBox.Show("Invalid username or password.");
+                return;
             }
+
             else
             {
-                MessageBox.Show("Invalid username or password. Please try again.");
+                MessageBox.Show("Login Approved! Welcome, " + user.Username);
             }
             DialogResult = DialogResult.OK;
+
+
+            MainForm main = new MainForm(user.Username, user.Role);
+            this.Hide();
+            main.FormClosed += (s, args) => this.Close();
+            main.Show();
+
+
+        }
+
+        private void txtUsername_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
