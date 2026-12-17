@@ -19,6 +19,9 @@ namespace EventRegistrationForm
         public MainForm(string username, string role)
         {
             InitializeComponent();
+            bool isAdmin = (role == "Admin");
+            btnAccounts.Visible = isAdmin;
+            btnEvents.Visible = isAdmin;
             lblUser.Text = "LOGGED IN AS:\r\n" + username + (role != "" ? " (" + role + ")" : "");
 
             btnRegistration.Click += btnRegistration_Click;

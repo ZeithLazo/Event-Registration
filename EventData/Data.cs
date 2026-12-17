@@ -25,6 +25,9 @@ namespace DataLayerEvent
             public string Username { get; set; } = "";
             public string Password{ get; set; } = "";
             public string Role { get; set; } = "";
+            public string FirstName{ get; set; } = "";
+            public string LastName { get; set; } = "";
+            public DateTime Birthdate { get; set; }
 
         }
 
@@ -69,6 +72,18 @@ namespace DataLayerEvent
             public static List<Users> GetUsers()
             {
                 return users;
+            }
+
+
+            public static void DeleteUser(string username)
+            {
+                users.RemoveAll(u => u.Username == username);
+                SaveUsers(users);
+            }
+            
+            public static void SaveChanges()
+            {
+                SaveUsers(users);
             }
 
             public static void AddUser(Users user)

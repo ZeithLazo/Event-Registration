@@ -35,12 +35,14 @@
             btnDashboard = new Button();
             btnAccounts = new Button();
             pnlContent = new Panel();
+            lblName = new Label();
             pnlNav.SuspendLayout();
             SuspendLayout();
             // 
             // pnlNav
             // 
             pnlNav.BorderStyle = BorderStyle.FixedSingle;
+            pnlNav.Controls.Add(lblName);
             pnlNav.Controls.Add(lblUser);
             pnlNav.Controls.Add(btnEvents);
             pnlNav.Controls.Add(btnRegistration);
@@ -114,6 +116,16 @@
             pnlContent.Size = new Size(1049, 694);
             pnlContent.TabIndex = 1;
             // 
+            // lblName
+            // 
+            lblName.AutoSize = true;
+            lblName.Font = new Font("Segoe UI Variable Display", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblName.Location = new Point(11, 42);
+            lblName.Name = "lblName";
+            lblName.Size = new Size(244, 26);
+            lblName.TabIndex = 0;
+            lblName.Text = "Event Registration System";
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -140,5 +152,6 @@
         private Button btnRegistration;
         private Panel pnlContent;
         private Label lblUser;
+        private Label lblName;
     }
 }

@@ -5,7 +5,142 @@ namespace BusinessLogicEvent
 {
     public class Methods
     {
-        
+        //Accounts
+        public const string DefaultPassword = "user123";
+
+        public static List<EventData.Users> GetAccounts()
+        {
+            return EventData.UserData.GetUsers();
+        }
+
+        public static EventData.Users? FindAccount(string username)
+        {
+            foreach(EventData.Users user in EventData.UserData.GetUsers())
+            {
+                if (user.Username == username)
+                {
+                    return user;
+                }
+            }
+            return null;
+        }
+
+        private static int CountAdmins()
+        {
+            int count = 0;
+            foreach (EventData.Users user in EventData.UserData.GetUsers())
+            {
+                if (user.Role == "Admin")
+                {
+                    count++;
+                }
+            }
+            return count;
+        }
+
+        private static string ProfileValidation(string username, string role, string firstName, string lastName, DateTime birthdate)
+        {
+            if(string.IsNullOrWhiteSpace(username) ||   string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName))
+            {
+                return "Username, first name, and last name cannot be empty.";
+            }
+            if(role != "Admin" && role != "Staff")
+            {
+                return "Role must be either 'Admin' or 'Staff'.";
+            }
+            if(birthdate > DateTime.Today)
+            {
+                return "Birthdate cannot be in the future.";
+            }
+            return "";
+        }
+
+        public static string CreateAccount(string username, string role, string firstName, string lastName, DateTime birthdate)
+        {
+            if(string.IsNullOrWhiteSpace(username))
+            {
+                return "Username cannot be empty.";
+            }
+            username = username.Trim();
+
+            string error = ProfileValidation(username, role, firstName, lastName, birthdate);
+            if (!string.IsNullOrEmpty(error))
+            {
+                return error;
+            }
+
+            if (FindAccount(username) != null)
+            {
+                return "Username already taken.";
+            }
+
+            EventData.UserData.AddUser(new EventData.Users
+            {
+                Username = username,
+                Password = DefaultPassword,
+                Role = role,
+                FirstName = firstName.Trim(),
+                LastName = lastName.Trim(),
+                Birthdate = birthdate.Date
+            });
+
+            return "";
+        }
+
+        public static string EditAccount(string username, string firstName, string lastName, string role, DateTime birthday, bool resetPassword)
+        {
+            EventData.Users? user = FindAccount(username);
+            if (user == null)
+            {
+                return "Account not found.";
+            }
+
+            string error = ProfileValidation(username, role, firstName, lastName, birthday);
+            if (error != "")
+            {
+                return error;
+            }
+
+            if (user.Role == "Admin" && role != "Admin" && CountAdmins() == 1)
+            {
+                return "You can't change the role of the last admin.";
+            }
+
+            user.FirstName = firstName.Trim();
+            user.LastName = lastName.Trim();
+            user.Role = role;
+            user.Birthdate = birthday.Date;
+
+            if (resetPassword)
+            {
+                user.Password = DefaultPassword;
+            }
+
+            EventData.UserData.SaveChanges();
+            return "";
+        }
+
+        public static string DeleteAccount(string username)
+        {
+            EventData.Users? user = FindAccount(username);
+            if (user == null)
+            {
+                return "Account not found.";
+            }
+
+            if (user.Role == "Admin" && CountAdmins() == 1)
+            {
+                return "You can't delete the last admin.";
+            }
+
+            EventData.UserData.DeleteUser(username);
+            return "";
+        }
+
+
+
+
+        //login
         public static DataLayerEvent.EventData.Users? Login(string username, string password)
         {
             List<DataLayerEvent.EventData.Users> users = EventData.UserData.GetUsers();
@@ -54,6 +189,12 @@ namespace BusinessLogicEvent
 
         public static string CreateEvent(string name, DateTime startDate, DateTime endDate, int spots)
         {
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                return "Event name cannot be empty.";
+            }
+            name = name.Trim();
+
             if (startDate.Date < DateTime.Today)
             {
                 return "Start date must be current or in the future.";
@@ -62,6 +203,11 @@ namespace BusinessLogicEvent
             if (endDate.Date < startDate.Date)
             {
                 return "End date cannot be before start date.";
+            }
+
+            if (spots < 1)
+            {
+                return "Number of spots must be at least 1.";
             }
 
             foreach (var existingEvent in EventData.GetEventItems())
@@ -75,11 +221,10 @@ namespace BusinessLogicEvent
             EventData.EventItem newEvent = new EventData.EventItem
             {
                 Name = name,
-                StartDate = startDate,
-                EndDate = endDate,
+                StartDate = startDate.Date,
+                EndDate = endDate.Date,
                 Spots = spots
             };
-            EventData.AddEvent(newEvent);
             EventData.AddEvent(newEvent);
             return "";
         }
