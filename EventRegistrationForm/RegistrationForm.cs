@@ -15,18 +15,20 @@ namespace EventRegistrationForm
             dgvLog.ReadOnly = true;
             dgvLog.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
-            foreach(var registration in Methods.GetLog())
-            {
-                dgvLog.Rows.Add(registration);
-            }
+            RefreshLog();
             LoadEvents();
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        
+
+        private void RefreshLog()
         {
-            LoadEvents();
+            dgvLog.Rows.Clear();
+            foreach (string[] r in Methods.GetLog())
+            {
+                dgvLog.Rows.Add(r);
+            }
         }
-
         //shows events in the listbox
         private void LoadEvents()
         {
@@ -41,28 +43,17 @@ namespace EventRegistrationForm
 
         private void btnRegister_Click(object sender, EventArgs e)
         {
-            int index = lstEvents.SelectedIndex;
+            string eventName = lstEvents.SelectedItem?.ToString() ?? "";
 
-            if (index == -1)
+            string error = Methods.Register(txtFname.Text, txtLname.Text, eventName, out string ticket);
+            if (error != "")
             {
-                MessageBox.Show("Please select an event.");
+                MessageBox.Show(error);
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(txtFname.Text) || string.IsNullOrWhiteSpace(txtLname.Text))
-            {
-                MessageBox.Show("Please enter your first and last name.");
-                return;
-            }
-
-            List<string> events = Methods.GetEvents();
-            string date = DateTime.Now.ToString("dd/MM/yyyy");
-
-            dgvLog.Rows.Add(txtFname.Text.Trim() + " " + txtLname.Text.Trim(), events[index], date);
-            txtTicket.Text = Methods.TicketInfo(txtFname.Text.Trim(), txtLname.Text.Trim(), events[index], date);
-            Methods.SaveRegistration(txtFname.Text.Trim(), txtLname.Text.Trim(), events[index], date);
-
-
+            txtTicket.Text = ticket;
+            RefreshLog();
 
             txtFname.Clear();
             txtLname.Clear();

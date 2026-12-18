@@ -1,5 +1,4 @@
 ﻿using DataLayerEvent;
-using System.Reflection.Metadata;
 
 namespace BusinessLogicEvent
 {
@@ -116,7 +115,7 @@ namespace BusinessLogicEvent
                 user.Password = DefaultPassword;
             }
 
-            EventData.UserData.SaveChanges();
+            EventData.UserData.SaveChanges(user);
             return "";
         }
 
@@ -164,6 +163,63 @@ namespace BusinessLogicEvent
                 Date = date
             };
             EventData.SaveRegistration(registration);
+        }
+
+        public static string Register(string firstName, string lastName, string eventName, out string ticket)
+        {
+            ticket = "";
+
+            if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName))
+            {
+                return "Please enter your first and last name.";
+            }
+
+            if (string.IsNullOrWhiteSpace(eventName))
+            {
+                return "Please select an event.";
+            }
+
+            firstName = firstName.Trim();
+            lastName = lastName.Trim();
+
+            EventData.EventItem? item = null;
+            foreach (EventData.EventItem e in EventData.GetEventItems())
+            {
+                if (e.Name == eventName)
+                {
+                    item = e;
+                }
+            }
+
+            if (item == null)
+            {
+                return "That event no longer exists.";
+            }
+
+            if (item.EndDate.Date < DateTime.Today)
+            {
+                return "This event has already ended.";
+            }
+
+            if (GetSpotsLeft(eventName) <= 0)
+            {
+                return "Sorry, this event is full.";
+            }
+
+            foreach (EventData.Registration r in EventData.GetRegistrations())
+            {
+                if (r.Event == eventName
+                    && r.Fname.Equals(firstName, StringComparison.OrdinalIgnoreCase)
+                    && r.Lname.Equals(lastName, StringComparison.OrdinalIgnoreCase))
+                {
+                    return firstName + " " + lastName + " is already registered for this event.";
+                }
+            }
+
+            string date = DateTime.Now.ToString("dd/MM/yyyy");
+            SaveRegistration(firstName, lastName, eventName, date);
+            ticket = TicketInfo(firstName, lastName, eventName, date);
+            return "";
         }
 
         public static List<string[]> GetLog()
@@ -240,10 +296,15 @@ namespace BusinessLogicEvent
             {
                 return "Event not found";
             }
+
+            if (CountRegistrations(name) > 0)
+            {
+                return "This event has registrations and can't be deleted.";
+            }
+
             EventData.DeleteEvent(name);
             return "";
         }
-
 
         //Old Console
         public static class TicketService

@@ -1,199 +1,202 @@
-﻿using System.Text.Json;
+﻿using System.Data.SqlClient;
+using System.Data;
+using System.Globalization;
 
 namespace DataLayerEvent
 {
     public class EventData
     {
+        private const string ConnectionString =
+            @"Server=localhost\SQLEXPRESS;Database=EventRegistrationDB;Trusted_Connection=True;TrustServerCertificate=True;";
+
+        private static SqlConnection OpenConnection()
+        {
+            SqlConnection conn = new SqlConnection(ConnectionString);
+            conn.Open();
+            return conn;
+        }
+
         public class Registration
         {
-            public string Fname { get; set; }
-            public string Lname { get; set; }
-            public string Event { get; set; }
-            public string Date { get; set; }
-
+            public int id { get; set; }
+            public string Fname { get; set; } = "";
+            public string Lname { get; set; } = "";
+            public string Event { get; set; } = "";
+            public string Date { get; set; } = "";
         }
 
         public class EventItem
         {
+            public int id { get; set; }
             public string Name { get; set; } = "";
             public DateTime StartDate { get; set; }
             public DateTime EndDate { get; set; }
             public int Spots { get; set; }
         }
+
         public class Users
         {
+            public int id { get; set; }
             public string Username { get; set; } = "";
-            public string Password{ get; set; } = "";
+            public string Password { get; set; } = "";
             public string Role { get; set; } = "";
-            public string FirstName{ get; set; } = "";
+            public string FirstName { get; set; } = "";
             public string LastName { get; set; } = "";
             public DateTime Birthdate { get; set; }
-
         }
 
-
-        //Users Json
+        // ---------- USERS ----------
         public class UserData
         {
-            private static string UsersFile = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                "EventRegistration", "users.json");
-
-            private static List<Users> users = LoadUsers();
-
-            private static List<Users> LoadUsers()
-            {
-                if (File.Exists(UsersFile))
-                {
-                    string json = File.ReadAllText(UsersFile);
-                    List<Users>? loaded = JsonSerializer.Deserialize<List<Users>>(json);
-                    if (loaded != null && loaded.Count > 0)
-                    {
-                        return loaded;
-                    }
-                }
-
-                //Default account if no users exist
-                List<Users> defaults = new List<Users>
-                {
-                    new Users { Username = "Admin", Password = "admin123", Role = "Admin" }
-                };
-                SaveUsers(defaults);
-                return defaults;
-            }
-
-            private static void SaveUsers(List<Users> list)
-            {
-                Directory.CreateDirectory(Path.GetDirectoryName(UsersFile)!);
-                string json = JsonSerializer.Serialize(list, new JsonSerializerOptions { WriteIndented = true });
-                File.WriteAllText(UsersFile, json);
-            }
-
             public static List<Users> GetUsers()
             {
-                return users;
-            }
-
-
-            public static void DeleteUser(string username)
-            {
-                users.RemoveAll(u => u.Username == username);
-                SaveUsers(users);
-            }
-            
-            public static void SaveChanges()
-            {
-                SaveUsers(users);
+                List<Users> list = new List<Users>();
+                using SqlConnection conn = OpenConnection();
+                using SqlCommand cmd = new SqlCommand(
+                    "SELECT Id, Username, Password, Role, FirstName, LastName, Birthdate FROM Users", conn);
+                using SqlDataReader reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    list.Add(new Users
+                    {
+                        id = reader.GetInt32(0),
+                        Username = reader.GetString(1),
+                        Password = reader.GetString(2),
+                        Role = reader.GetString(3),
+                        FirstName = reader.GetString(4),
+                        LastName = reader.GetString(5),
+                        Birthdate = reader.GetDateTime(6)
+                    });
+                }
+                return list;
             }
 
             public static void AddUser(Users user)
             {
-                users.Add(user);
-                SaveUsers(users);
+                using SqlConnection conn = OpenConnection();
+                using SqlCommand cmd = new SqlCommand(
+                    "INSERT INTO Users (Username, Password, Role, FirstName, LastName, Birthdate) " +
+                    "VALUES (@u, @p, @r, @f, @l, @b)", conn);
+                cmd.Parameters.AddWithValue("@u", user.Username);
+                cmd.Parameters.AddWithValue("@p", user.Password);
+                cmd.Parameters.AddWithValue("@r", user.Role);
+                cmd.Parameters.AddWithValue("@f", user.FirstName);
+                cmd.Parameters.AddWithValue("@l", user.LastName);
+                cmd.Parameters.Add("@b", SqlDbType.Date).Value = user.Birthdate.Date;
+                cmd.ExecuteNonQuery();
+            }
+
+            public static void SaveChanges(Users user)
+            {
+                using SqlConnection conn = OpenConnection();
+                using SqlCommand cmd = new SqlCommand(
+                    "UPDATE Users SET Password = @p, Role = @r, FirstName = @f, LastName = @l, Birthdate = @b " +
+                    "WHERE Id = @id", conn);
+                cmd.Parameters.AddWithValue("@id", user.id);
+                cmd.Parameters.AddWithValue("@p", user.Password);
+                cmd.Parameters.AddWithValue("@r", user.Role);
+                cmd.Parameters.AddWithValue("@f", user.FirstName);
+                cmd.Parameters.AddWithValue("@l", user.LastName);
+                cmd.Parameters.Add("@b", SqlDbType.Date).Value = user.Birthdate.Date;
+                cmd.ExecuteNonQuery();
+            }
+
+            public static void DeleteUser(string username)
+            {
+                using SqlConnection conn = OpenConnection();
+                using SqlCommand cmd = new SqlCommand("DELETE FROM Users WHERE Username = @u", conn);
+                cmd.Parameters.AddWithValue("@u", username);
+                cmd.ExecuteNonQuery();
             }
         }
 
-
-        //Events Json
-        private static string EventsFile = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-       "EventRegistration", "events.json");
-
-        private static List<EventItem> events = LoadEvents();
-
-        private static List<EventItem> LoadEvents()
-        {
-           
-                if (File.Exists(EventsFile))
-                {
-                    string json = File.ReadAllText(EventsFile);
-                    List<EventItem>? loaded = JsonSerializer.Deserialize<List<EventItem>>(json);
-                    if (loaded != null)
-                    {
-                        return loaded;
-                    }
-                }
-            
-
-            List<EventItem> defaults = new List<EventItem>
-            {
-                new EventItem { 
-                    Name = "Tech Expo", 
-                    StartDate = DateTime.Today.AddDays(7), 
-                    EndDate = DateTime.Today.AddDays(8), 
-                    Spots = 100 
-                },
-                new EventItem { 
-                    Name = "Art Exhibit", 
-                    StartDate = DateTime.Today.AddDays(14), 
-                    EndDate = DateTime.Today.AddDays(16), 
-                    Spots = 50 
-                },
-                new EventItem { 
-                    Name = "Seminar", 
-                    StartDate = DateTime.Today.AddDays(21), 
-                    EndDate = DateTime.Today.AddDays(21), 
-                    Spots = 30 
-                }
-            };
-            SaveEvents(defaults);
-            return defaults;
-        }
-
-        private static void SaveEvents(List<EventItem> list)
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(EventsFile)!);
-            string json = JsonSerializer.Serialize(list, new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(EventsFile, json);
-        }
-
-      
-        public static List<string> GetEvents()
-        {
-            return events.Select(e => e.Name).ToList();
-        }
-
-       
+        // ---------- EVENTS ----------
         public static List<EventItem> GetEventItems()
         {
-            return events;
+            List<EventItem> list = new List<EventItem>();
+            using SqlConnection conn = OpenConnection();
+            using SqlCommand cmd = new SqlCommand(
+                "SELECT Id, Name, StartDate, EndDate, Spots FROM Events ORDER BY StartDate", conn);
+            using SqlDataReader reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                list.Add(new EventItem
+                {
+                    id = reader.GetInt32(0),
+                    Name = reader.GetString(1),
+                    StartDate = reader.GetDateTime(2),
+                    EndDate = reader.GetDateTime(3),
+                    Spots = reader.GetInt32(4)
+                });
+            }
+            return list;
+        }
+
+        public static List<string> GetEvents()
+        {
+            return GetEventItems().Select(e => e.Name).ToList();
         }
 
         public static void AddEvent(EventItem item)
         {
-            events.Add(item);
-            SaveEvents(events);
+            using SqlConnection conn = OpenConnection();
+            using SqlCommand cmd = new SqlCommand(
+                "INSERT INTO Events (Name, StartDate, EndDate, Spots) VALUES (@n, @s, @e, @sp)", conn);
+            cmd.Parameters.AddWithValue("@n", item.Name);
+            cmd.Parameters.Add("@s", SqlDbType.Date).Value = item.StartDate.Date;
+            cmd.Parameters.Add("@e", SqlDbType.Date).Value = item.EndDate.Date;
+            cmd.Parameters.AddWithValue("@sp", item.Spots);
+            cmd.ExecuteNonQuery();
         }
 
         public static void DeleteEvent(string name)
         {
-            events.RemoveAll(e => e.Name == name);
-            SaveEvents(events);
+            using SqlConnection conn = OpenConnection();
+            using SqlCommand cmd = new SqlCommand("DELETE FROM Events WHERE Name = @n", conn);
+            cmd.Parameters.AddWithValue("@n", name);
+            cmd.ExecuteNonQuery();
         }
 
-        //Registrations Json
-        private static string LogFile = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-        "EventRegistration", "registrations.json");
-
+        // ---------- REGISTRATIONS ----------
         public static List<Registration> GetRegistrations()
         {
-            if (File.Exists(LogFile))
+            List<Registration> list = new List<Registration>();
+            using SqlConnection conn = OpenConnection();
+            using SqlCommand cmd = new SqlCommand(
+                "SELECT r.Id, r.Fname, r.Lname, e.Name, r.RegDate " +
+                "FROM Registrations r JOIN Events e ON e.Id = r.EventId " +
+                "ORDER BY r.Id", conn);
+            using SqlDataReader reader = cmd.ExecuteReader();
+            while (reader.Read())
             {
-                string json = File.ReadAllText(LogFile);
-                return JsonSerializer.Deserialize<List<Registration>>(json) ?? new List<Registration>();
+                list.Add(new Registration
+                {
+                    id = reader.GetInt32(0),
+                    Fname = reader.GetString(1),
+                    Lname = reader.GetString(2),
+                    Event = reader.GetString(3),
+                    Date = reader.GetDateTime(4).ToString("dd/MM/yyyy")
+                });
             }
-            return new List<Registration>();
+            return list;
         }
 
         public static void SaveRegistration(Registration registration)
         {
-            List<Registration> registrations = GetRegistrations();
-            registrations.Add(registration);
+            using SqlConnection conn = OpenConnection();
+            using SqlCommand cmd = new SqlCommand(
+                "INSERT INTO Registrations (EventId, Fname, Lname, RegDate) " +
+                "SELECT Id, @f, @l, @d FROM Events WHERE Name = @e", conn);
+            cmd.Parameters.AddWithValue("@f", registration.Fname);
+            cmd.Parameters.AddWithValue("@l", registration.Lname);
+            cmd.Parameters.AddWithValue("@e", registration.Event);
+            cmd.Parameters.Add("@d", SqlDbType.Date).Value =
+                DateTime.ParseExact(registration.Date, "dd/MM/yyyy", CultureInfo.InvariantCulture);
 
-            Directory.CreateDirectory(Path.GetDirectoryName(LogFile)!);
-            string updatedJson = JsonSerializer.Serialize(registrations, new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(LogFile, updatedJson);
+            if (cmd.ExecuteNonQuery() == 0)
+            {
+                throw new InvalidOperationException("Event not found.");
+            }
         }
     }
 }
