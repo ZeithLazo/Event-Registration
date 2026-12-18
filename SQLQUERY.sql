@@ -10,7 +10,7 @@ CREATE TABLE Users (
     Role      NVARCHAR(20)  NOT NULL CHECK (Role IN ('Admin', 'Staff')),
     FirstName NVARCHAR(50)  NOT NULL DEFAULT '',
     LastName  NVARCHAR(50)  NOT NULL DEFAULT '',
-    Birthdate DATE          NOT NULL DEFAULT '0001-01-01'
+    Birthdate DATE          NOT NULL DEFAULT '1900-01-01'
 );
 
 CREATE TABLE Events (

@@ -98,24 +98,27 @@
             // 
             // btnSave
             // 
+            btnSave.BackColor = Color.FromArgb(226, 232, 240);
             btnSave.Location = new Point(38, 516);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(75, 32);
             btnSave.TabIndex = 5;
             btnSave.Text = "Save";
-            btnSave.UseVisualStyleBackColor = true;
+            btnSave.UseVisualStyleBackColor = false;
             // 
             // btnCancel
             // 
+            btnCancel.BackColor = Color.FromArgb(226, 232, 240);
             btnCancel.Location = new Point(157, 516);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(84, 32);
             btnCancel.TabIndex = 6;
             btnCancel.Text = "Cancel";
-            btnCancel.UseVisualStyleBackColor = true;
+            btnCancel.UseVisualStyleBackColor = false;
             // 
             // txtUname
             // 
+            txtUname.BorderStyle = BorderStyle.FixedSingle;
             txtUname.Location = new Point(157, 104);
             txtUname.Name = "txtUname";
             txtUname.Size = new Size(287, 23);
@@ -123,6 +126,7 @@
             // 
             // txtLname
             // 
+            txtLname.BorderStyle = BorderStyle.FixedSingle;
             txtLname.Location = new Point(157, 243);
             txtLname.Name = "txtLname";
             txtLname.Size = new Size(287, 23);
@@ -131,6 +135,7 @@
             // 
             // txtFname
             // 
+            txtFname.BorderStyle = BorderStyle.FixedSingle;
             txtFname.Location = new Point(157, 194);
             txtFname.Name = "txtFname";
             txtFname.Size = new Size(287, 23);
@@ -180,7 +185,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.ActiveCaption;
+            BackColor = Color.FromArgb(241, 245, 249);
             ClientSize = new Size(535, 619);
             Controls.Add(cbRole);
             Controls.Add(lblRole);

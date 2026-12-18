@@ -181,11 +181,12 @@ namespace DataLayerEvent
             return list;
         }
 
-        public static void SaveRegistration(Registration registration)
+        public static int SaveRegistration(Registration registration)
         {
             using SqlConnection conn = OpenConnection();
             using SqlCommand cmd = new SqlCommand(
                 "INSERT INTO Registrations (EventId, Fname, Lname, RegDate) " +
+                "OUTPUT INSERTED.Id " +
                 "SELECT Id, @f, @l, @d FROM Events WHERE Name = @e", conn);
             cmd.Parameters.AddWithValue("@f", registration.Fname);
             cmd.Parameters.AddWithValue("@l", registration.Lname);
@@ -193,10 +194,20 @@ namespace DataLayerEvent
             cmd.Parameters.Add("@d", SqlDbType.Date).Value =
                 DateTime.ParseExact(registration.Date, "dd/MM/yyyy", CultureInfo.InvariantCulture);
 
-            if (cmd.ExecuteNonQuery() == 0)
+            object? result = cmd.ExecuteScalar();
+            if (result == null)
             {
                 throw new InvalidOperationException("Event not found.");
             }
+            return Convert.ToInt32(result);
+        }
+
+        public static void DeleteRegistration(int id)
+        {
+            using SqlConnection conn = OpenConnection();
+            using SqlCommand cmd = new SqlCommand("DELETE FROM Registrations WHERE Id = @id", conn);
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.ExecuteNonQuery();
         }
     }
 }

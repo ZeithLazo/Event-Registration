@@ -40,7 +40,7 @@
             // 
             // pnlRight
             // 
-            pnlRight.BackColor = SystemColors.ActiveCaption;
+            pnlRight.BackColor = Color.FromArgb(30, 41, 59);
             pnlRight.Controls.Add(label1);
             pnlRight.Controls.Add(btnLogin);
             pnlRight.Controls.Add(txtPassword);
@@ -58,6 +58,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 18F);
+            label1.ForeColor = Color.White;
             label1.Location = new Point(26, 55);
             label1.Name = "label1";
             label1.Size = new Size(289, 32);
@@ -97,6 +98,7 @@
             // lblPass
             // 
             lblPass.AutoSize = true;
+            lblPass.ForeColor = Color.White;
             lblPass.Location = new Point(68, 183);
             lblPass.Name = "lblPass";
             lblPass.Size = new Size(60, 15);
@@ -106,6 +108,7 @@
             // lblName
             // 
             lblName.AutoSize = true;
+            lblName.ForeColor = Color.White;
             lblName.Location = new Point(68, 99);
             lblName.Name = "lblName";
             lblName.Size = new Size(42, 15);
@@ -116,12 +119,13 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(30, 41, 59);
             ClientSize = new Size(372, 446);
             Controls.Add(pnlRight);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             Margin = new Padding(3, 2, 3, 2);
             Name = "LoginForm";
-            Text = "Form2";
+            Text = "Login";
             pnlRight.ResumeLayout(false);
             pnlRight.PerformLayout();
             ResumeLayout(false);

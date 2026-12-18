@@ -52,7 +52,7 @@
             // 
             // panel1
             // 
-            panel1.BorderStyle = BorderStyle.Fixed3D;
+            panel1.BorderStyle = BorderStyle.FixedSingle;
             panel1.Controls.Add(lblEvents);
             panel1.Controls.Add(lblName1);
             panel1.Location = new Point(64, 74);
@@ -82,7 +82,7 @@
             // 
             // panel2
             // 
-            panel2.BorderStyle = BorderStyle.Fixed3D;
+            panel2.BorderStyle = BorderStyle.FixedSingle;
             panel2.Controls.Add(lblStaff);
             panel2.Controls.Add(lblName2);
             panel2.Location = new Point(418, 74);
@@ -113,7 +113,7 @@
             // 
             // panel3
             // 
-            panel3.BorderStyle = BorderStyle.Fixed3D;
+            panel3.BorderStyle = BorderStyle.FixedSingle;
             panel3.Controls.Add(lblRegistration);
             panel3.Controls.Add(lblName3);
             panel3.Location = new Point(789, 74);
@@ -145,7 +145,7 @@
             // 
             dgvDashbboard.AllowUserToAddRows = false;
             dgvDashbboard.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvDashbboard.BackgroundColor = SystemColors.Info;
+            dgvDashbboard.BackgroundColor = Color.FromArgb(30, 41, 59);
             dgvDashbboard.BorderStyle = BorderStyle.Fixed3D;
             dgvDashbboard.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvDashbboard.Columns.AddRange(new DataGridViewColumn[] { colEvent, colStart, colEnd, colSpots, colRegistered, colRemaining });
@@ -195,7 +195,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.ActiveCaption;
+            BackColor = Color.FromArgb(241, 245, 249);
             ClientSize = new Size(1076, 595);
             Controls.Add(dgvDashbboard);
             Controls.Add(panel3);

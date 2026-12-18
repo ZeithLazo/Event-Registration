@@ -37,12 +37,12 @@
             dtpSdate = new DateTimePicker();
             dtpEDate = new DateTimePicker();
             dgvEvents = new DataGridView();
-            btnAdd = new Button();
             colEVN = new DataGridViewTextBoxColumn();
             colSDate = new DataGridViewTextBoxColumn();
             colEDate = new DataGridViewTextBoxColumn();
             colSpots = new DataGridViewTextBoxColumn();
             colRegistered = new DataGridViewTextBoxColumn();
+            btnAdd = new Button();
             btnDelete = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvEvents).BeginInit();
             SuspendLayout();
@@ -86,10 +86,10 @@
             lblEDate.Size = new Size(79, 21);
             lblEDate.TabIndex = 3;
             lblEDate.Text = "End Date: ";
-          
             // 
             // txtEVN
             // 
+            txtEVN.BorderStyle = BorderStyle.FixedSingle;
             txtEVN.Location = new Point(151, 54);
             txtEVN.Name = "txtEVN";
             txtEVN.Size = new Size(216, 23);
@@ -97,7 +97,8 @@
             // 
             // txtSpots
             // 
-            txtSpots.Location = new Point(553, 106);
+            txtSpots.BorderStyle = BorderStyle.FixedSingle;
+            txtSpots.Location = new Point(553, 111);
             txtSpots.Name = "txtSpots";
             txtSpots.Size = new Size(157, 23);
             txtSpots.TabIndex = 7;
@@ -120,6 +121,7 @@
             // 
             dgvEvents.AllowUserToAddRows = false;
             dgvEvents.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvEvents.BackgroundColor = Color.FromArgb(30, 41, 59);
             dgvEvents.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvEvents.Columns.AddRange(new DataGridViewColumn[] { colEVN, colSDate, colEDate, colSpots, colRegistered });
             dgvEvents.Location = new Point(44, 160);
@@ -129,16 +131,6 @@
             dgvEvents.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvEvents.Size = new Size(1146, 483);
             dgvEvents.TabIndex = 10;
-            // 
-            // btnAdd
-            // 
-            btnAdd.BackColor = Color.LightGreen;
-            btnAdd.Location = new Point(44, 658);
-            btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(101, 33);
-            btnAdd.TabIndex = 11;
-            btnAdd.Text = "Add Event";
-            btnAdd.UseVisualStyleBackColor = false;
             // 
             // colEVN
             // 
@@ -170,6 +162,16 @@
             colRegistered.Name = "colRegistered";
             colRegistered.ReadOnly = true;
             // 
+            // btnAdd
+            // 
+            btnAdd.BackColor = Color.LightGreen;
+            btnAdd.Location = new Point(44, 658);
+            btnAdd.Name = "btnAdd";
+            btnAdd.Size = new Size(101, 33);
+            btnAdd.TabIndex = 11;
+            btnAdd.Text = "Add Event";
+            btnAdd.UseVisualStyleBackColor = false;
+            // 
             // btnDelete
             // 
             btnDelete.BackColor = Color.RosyBrown;
@@ -184,7 +186,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.ActiveCaption;
+            BackColor = Color.FromArgb(241, 245, 249);
             ClientSize = new Size(1248, 703);
             Controls.Add(btnDelete);
             Controls.Add(btnAdd);

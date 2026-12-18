@@ -153,7 +153,7 @@ namespace BusinessLogicEvent
             return null;
         }
 
-        public static void SaveRegistration(string firstName, string lastName, string eventName, string date)
+        private static int SaveRegistration(string firstName, string lastName, string eventName, string date)
         {
             EventData.Registration registration = new EventData.Registration
             {
@@ -162,7 +162,7 @@ namespace BusinessLogicEvent
                 Event = eventName,
                 Date = date
             };
-            EventData.SaveRegistration(registration);
+            return EventData.SaveRegistration(registration);
         }
 
         public static string Register(string firstName, string lastName, string eventName, out string ticket)
@@ -217,19 +217,30 @@ namespace BusinessLogicEvent
             }
 
             string date = DateTime.Now.ToString("dd/MM/yyyy");
-            SaveRegistration(firstName, lastName, eventName, date);
-            ticket = TicketInfo(firstName, lastName, eventName, date);
+            int regId = SaveRegistration(firstName, lastName, eventName, date);
+            ticket = TicketInfo(regId, firstName, lastName, eventName, date);
             return "";
         }
 
-        public static List<string[]> GetLog()
-        { 
+        public static List<string[]> GetLog(string search = "", string eventFilter = "")
+        {
             List<string[]> logEntries = new List<string[]>();
-            foreach(var registration in EventData.GetRegistrations())
+            search = (search ?? "").Trim();
+
+            foreach (var r in EventData.GetRegistrations())
             {
-                logEntries.Add(new string[] { registration.Fname + " " + registration.Lname, registration.Event, registration.Date });
+                string fullName = r.Fname + " " + r.Lname;
+
+                if (search != "" && fullName.IndexOf(search, StringComparison.OrdinalIgnoreCase) < 0)
+                    continue;
+
+                if (eventFilter != "" && r.Event != eventFilter)
+                    continue;
+
+
+                logEntries.Add(new string[] { fullName, r.Event, r.Date, r.id.ToString() });
             }
-            return logEntries;  
+            return logEntries;
         }
 
         //Events
@@ -366,7 +377,7 @@ namespace BusinessLogicEvent
                 return EventData.GetRegistrations().Count;
             }
 
-            public static int GetStaffCount()
+        public static int GetStaffCount()
             {
                 int count = 0;
                 foreach (var user in EventData.UserData.GetUsers())
@@ -377,7 +388,7 @@ namespace BusinessLogicEvent
                 return count;
             }
 
-            public static List<string[]> GetDashboardRows()
+        public static List<string[]> GetDashboardRows()
             {
                 List<string[]> rows = new List<string[]>();
                 foreach (EventData.EventItem item in EventData.GetEventItems())
@@ -397,16 +408,55 @@ namespace BusinessLogicEvent
                 }
                 return rows;
             }
-            public static string TicketInfo(string firstName, string lastName, string eventName, string date)
+
+        public static string CancelRegistration(string idText)
+        {
+            if (!int.TryParse(idText, out int id))
+                return "Select a registration to cancel.";
+
+            try
             {
-                return "-------------------------------------\r\n" +
-                       "----------TICKET-INFORMATION---------\r\n" +
-                       "-------------------------------------\r\n" +
-                       "--NAME: " + firstName + " " + lastName + "\r\n" +
-                       "--EVENT-REGISTERED: " + eventName + "\r\n" +
-                       "--DATE-REGISTERED: " + date + "\r\n" +
-                       "-------------------------------------";
+                foreach (var r in EventData.GetRegistrations())
+                {
+                    if (r.id == id)
+                    {
+                        EventData.DeleteRegistration(id);
+                        return "";
+                    }
+                }
+                return "Registration not found.";
             }
-        
+            catch (Exception)
+            {
+                return "Database error. Please try again.";
+            }
+        }
+
+        public static string SaveTicketToFile(string path, string ticket)
+        {
+            if (string.IsNullOrWhiteSpace(ticket))
+                return "There is no ticket to save yet.";
+            try
+            {
+                File.WriteAllText(path, ticket);
+                return "";
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                return "Could not save the file: " + ex.Message;
+            }
+        }
+        public static string TicketInfo(int registrationId, string firstName, string lastName, string eventName, string date)
+        {
+            return "-------------------------------------\r\n" +
+                   "----------TICKET-INFORMATION---------\r\n" +
+                   "-------------------------------------\r\n" +
+                   "--REGISTRATION-ID: " + registrationId + "\r\n" +
+                   "--NAME: " + firstName + " " + lastName + "\r\n" +
+                   "--EVENT-REGISTERED: " + eventName + "\r\n" +
+                   "--DATE-REGISTERED: " + date + "\r\n" +
+                   "-------------------------------------";
+        }
+
     }
 }

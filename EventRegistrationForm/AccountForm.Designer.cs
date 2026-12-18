@@ -73,12 +73,13 @@
             // 
             // btnCreate
             // 
+            btnCreate.BackColor = Color.FromArgb(226, 232, 240);
             btnCreate.Location = new Point(48, 170);
             btnCreate.Name = "btnCreate";
             btnCreate.Size = new Size(82, 30);
             btnCreate.TabIndex = 10;
             btnCreate.Text = "Create";
-            btnCreate.UseVisualStyleBackColor = true;
+            btnCreate.UseVisualStyleBackColor = false;
             // 
             // lblBday
             // 
@@ -139,6 +140,7 @@
             // 
             // txtLname
             // 
+            txtLname.BorderStyle = BorderStyle.FixedSingle;
             txtLname.Location = new Point(485, 111);
             txtLname.Name = "txtLname";
             txtLname.Size = new Size(187, 23);
@@ -146,6 +148,7 @@
             // 
             // txtFname
             // 
+            txtFname.BorderStyle = BorderStyle.FixedSingle;
             txtFname.Location = new Point(485, 46);
             txtFname.Name = "txtFname";
             txtFname.Size = new Size(187, 23);
@@ -163,6 +166,7 @@
             // 
             // txtUname
             // 
+            txtUname.BorderStyle = BorderStyle.FixedSingle;
             txtUname.Location = new Point(155, 44);
             txtUname.Name = "txtUname";
             txtUname.Size = new Size(185, 23);
@@ -172,7 +176,7 @@
             // 
             dgvAccounts.AllowUserToAddRows = false;
             dgvAccounts.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvAccounts.BackgroundColor = Color.Bisque;
+            dgvAccounts.BackgroundColor = Color.FromArgb(30, 41, 59);
             dgvAccounts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvAccounts.Columns.AddRange(new DataGridViewColumn[] { colUname, colRole, colFname, colLname, colBday });
             dgvAccounts.Location = new Point(41, 256);
@@ -213,26 +217,28 @@
             // 
             // btnEdit
             // 
+            btnEdit.BackColor = Color.FromArgb(226, 232, 240);
             btnEdit.Location = new Point(41, 640);
             btnEdit.Name = "btnEdit";
             btnEdit.Size = new Size(82, 30);
             btnEdit.TabIndex = 11;
             btnEdit.Text = "Edit";
-            btnEdit.UseVisualStyleBackColor = true;
+            btnEdit.UseVisualStyleBackColor = false;
             // 
             // btnDelete
             // 
+            btnDelete.BackColor = Color.FromArgb(226, 232, 240);
             btnDelete.Location = new Point(155, 640);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(82, 30);
             btnDelete.TabIndex = 12;
             btnDelete.Text = "Delete";
-            btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.UseVisualStyleBackColor = false;
             // 
             // AccountForm
             // 
             AutoScaleMode = AutoScaleMode.None;
-            BackColor = SystemColors.ActiveCaption;
+            BackColor = Color.FromArgb(241, 245, 249);
             ClientSize = new Size(1304, 682);
             Controls.Add(btnDelete);
             Controls.Add(btnEdit);
